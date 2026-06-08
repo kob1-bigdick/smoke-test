@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>测测你的烟系人格</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.08), transparent 35%),
+        linear-gradient(180deg, #111 0%, #1c1c1f 45%, #0e0e11 100%);
+      color: #f4f1eb;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.28);
+      backdrop-filter: blur(8px);
+    }
+    .hidden { display: none; }
+    .title {
+      font-size: 34px;
+      line-height: 1.15;
+      margin: 12px 0 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .subtitle {
+      color: rgba(244,241,235,0.78);
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(212, 176, 106, 0.16);
+      color: #f3d49a;
+      border: 1px solid rgba(243, 212, 154, 0.18);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.18s ease, background 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #d7b26d, #f0d7aa);
+      color: #1c1710;
+    }
+    .question-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      color: rgba(244,241,235,0.72);
+      font-size: 13px;
+    }
+    .progress {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d7b26d, #f0d7aa);
+      transition: width 0.25s ease;
+    }
+    .question-title {
+      font-size: 24px;
+      line-height: 1.5;
+      margin: 6px 0 22px;
+      font-weight: 700;
+    }
+    .options {
+      display: grid;
+      gap: 12px;
+    }
+    .option {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #f4f1eb;
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.6;
+      transition: all 0.18s ease;
+    }
+    .option:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(243, 212, 154, 0.45);
+      transform: translateY(-1px);
+    }
+    .result-tag {
+      display: inline-block;
+      margin-top: 8px;
+      margin-bottom: 12px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(243, 212, 154, 0.12);
+      color: #f3d49a;
+      font-size: 13px;
+      border: 1px solid rgba(243, 212, 154, 0.2);
+    }
+    .result-name {
+      font-size: 32px;
+      margin: 8px 0 8px;
+      font-weight: 800;
+    }
+    .result-keywords {
+      color: rgba(244,241,235,0.76);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    .result-block {
+      background: rgba(255,255,255,0.05);
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 12px;
+      line-height: 1.8;
+      color: rgba(244,241,235,0.92);
+    }
+    .result-block strong {
+      color: #f3d49a;
+    }
+    .footer-actions {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.08);
+      color: #f4f1eb;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: rgba(244,241,235,0.5);
+      line-height: 1.7;
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 14px 14px 36px; }
+      .card { padding: 18px; border-radius: 20px; }
+      .title { font-size: 28px; }
+      .question-title { font-size: 21px; }
+      .result-name { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section id="home" class="card fade-in">
+      <div class="badge">SMOKE-STYLE QUIZ</div>
+      <h1 class="title">测测你的烟系人格</h1>
+      <p class="subtitle">
+        这不是购买推荐，而是一场轻娱乐气质测试。
+        通过 8 道选择题，看看你的情绪质感、社交锋芒与夜色气场，
+        最后会落在哪一种“烟系人格”上。
+      </p>
+      <button class="btn btn-primary" onclick="startQuiz()">开始测试</button>
+      <div class="note">
+        结果仅供娱乐参考。主题使用“烟系”意象做人格表达，不鼓励吸烟。
+      </div>
+    </section>
+
+    <section id="quiz" class="card hidden">
+      <div class="question-meta">
+        <span id="questionCount">第 1 题 / 共 8 题</span>
+        <span id="questionHint">选一个最像你的</span>
+      </div>
+      <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <h2 class="question-title" id="questionTitle"></h2>
+      <div class="options" id="options"></div>
+    </section>
+
+    <section id="result" class="card hidden">
+      <div class="badge">YOUR RESULT</div>
+      <div class="result-tag" id="resultTag"></div>
+      <h2 class="result-name" id="resultName"></h2>
+      <div class="result-keywords" id="resultKeywords"></div>
+
+      <div class="result-block" id="resultDesc"></div>
+      <div class="result-block" id="resultSocial"></div>
+      <div class="result-block" id="resultEmotion"></div>
+      <div class="result-block" id="resultSummary"></div>
+
+      <div class="footer-actions">
+        <button class="btn btn-primary" onclick="restartQuiz()">重新测试</button>
+      </div>
+
+      <div class="note">
+        你也可以把这个 HTML 文件直接部署到静态托管平台，生成公开访问链接。
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        title: "一个人待着的时候，你更喜欢哪种状态？",
+        options: [
+          { text: "关掉提醒，安静做自己的事", type: "silver" },
+          { text: "听歌发呆，让情绪慢慢流动", type: "wood" },
+          { text: "刷点热闹内容，不想让气氛冷下来", type: "night" },
+          { text: "泡杯清爽的东西，让脑子更清醒", type: "mint" }
+        ]
+      },
+      {
+        title: "别人第一次见到你，最可能给你什么评价？",
+        options: [
+          { text: "有点距离感，但很有气场", type: "silver" },
+          { text: "很会聊天，很快就能熟起来", type: "night" },
+          { text: "温和、舒服、没什么攻击性", type: "daylight" },
+          { text: "安静里带点难懂的故事感", type: "wood" }
+        ]
+      },
+      {
+        title: "你更容易被哪种人吸引？",
+        options: [
+          { text: "清醒、克制、边界分明的人", type: "mint" },
+          { text: "强烈、直接、带点危险感的人", type: "night" },
+          { text: "温柔稳定、相处没压力的人", type: "daylight" },
+          { text: "复杂、神秘、越看越有味道的人", type: "sweet" }
+        ]
+      },
+      {
+        title: "在社交场里，你更像哪一种？",
+        options: [
+          { text: "不主动热场，但关键时刻很稳", type: "silver" },
+          { text: "天生有感染力，容易带动气氛", type: "night" },
+          { text: "柔和自然，让人放松下来", type: "daylight" },
+          { text: "前期安静，熟了以后反差很大", type: "spicy" }
+        ]
+      },
+      {
+        title: "如果把你的情绪比作一种味道，更接近哪种？",
+        options: [
+          { text: "清凉、干净、醒神", type: "mint" },
+          { text: "木质、缓慢、后劲很长", type: "wood" },
+          { text: "甜感外壳下藏着复杂层次", type: "sweet" },
+          { text: "辛辣、直接、来得很猛", type: "spicy" }
+        ]
+      },
+      {
+        title: "你做决定时，通常更依赖什么？",
+        options: [
+          { text: "理性判断，先想清楚后行动", type: "mint" },
+          { text: "经验和分寸感，不会轻易失控", type: "silver" },
+          { text: "当下情绪和感觉最重要", type: "sweet" },
+          { text: "冲动也没关系，先做了再说", type: "spicy" }
+        ]
+      },
+      {
+        title: "你更喜欢哪种夜晚？",
+        options: [
+          { text: "城市灯光很亮，但我只想一个人走走", type: "silver" },
+          { text: "和熟人聊很久，气氛越晚越浓", type: "wood" },
+          { text: "音乐、酒精、热闹、人群", type: "night" },
+          { text: "风很凉，脑子很清楚，适合整理自己", type: "mint" }
+        ]
+      },
+      {
+        title: "下面哪句话最像你？",
+        options: [
+          { text: "我不是冷淡，我只是不浪费热情。", type: "silver" },
+          { text: "我看起来轻松，但情绪其实很深。", type: "wood" },
+          { text: "我可以很甜，但不代表我简单。", type: "sweet" },
+          { text: "我有时候像火，靠近了才知道温度。", type: "spicy" }
+        ]
+      }
+    ];
+
+    const results = {
+      mint: {
+        tag: "清醒冷调系",
+        name: "薄荷冷感型",
+        keywords: "关键词：清醒、克制、边界感、低温吸引力",
+        desc: "你给人的感觉往往是干净、利落、带一点不动声色的冷感。你不喜欢情绪泛滥，也不会轻易把真实内心摊开给所有人看。",
+        social: "你不靠热闹取胜，但很会筛选真正同频的人。你不主动迎合，可一旦开口，常常会让人记住。",
+        emotion: "慢热、谨慎、需要确定感。你并不是没情绪，而是习惯先消化、再表达。",
+        summary: "你的吸引力不在甜，而在那种“我很清醒，但你还是会想靠近”的余味。"
+      },
+      night: {
+        tag: "浓烈主场系",
+        name: "黑夜浓烈型",
+        keywords: "关键词：热场、直接、外放、强存在感",
+        desc: "你身上有一种很强的现场感，像进入夜晚后才真正打开的人。你讨厌无聊，也不喜欢过于平淡的关系和表达。",
+        social: "你很容易成为气氛中心，讲话有力度，表达有记忆点，别人常常会先注意到你。",
+        emotion: "来得快、浓度高、真诚直接。你宁可炽烈，也不想含糊。",
+        summary: "你像夜色里最亮的那一点火，危险、热烈，但也让人上头。"
+      },
+      wood: {
+        tag: "余韵故事系",
+        name: "木质余韵型",
+        keywords: "关键词：慢热、沉静、耐品、情绪纵深",
+        desc: "你不是第一眼最炸的人，但你很耐看。你的魅力不在表面，而在越相处越能感受到的层次、温度和回味。",
+        social: "你更擅长深聊，而不是浅层热闹。对的人会觉得和你待在一起很舒服、很稳。",
+        emotion: "情绪深，但表达克制。你认真对待每一次靠近，所以很少随便投入。",
+        summary: "你不是瞬间点燃的类型，你是那种会在别人心里留很久的味道。"
+      },
+      daylight: {
+        tag: "轻盈舒展系",
+        name: "轻盈白昼型",
+        keywords: "关键词：温和、自然、松弛、亲近感",
+        desc: "你给人的感觉很轻，不压迫，也不拧巴。你的存在像白天的光线一样，让人觉得舒服、稳定、愿意靠近。",
+        social: "你不是最锋利的，但很有亲和力。很多人会在不知不觉中对你放下防备。",
+        emotion: "真诚、稳定、注重陪伴。你不爱极端起伏，更珍惜长期舒服的关系。",
+        summary: "你像一口不呛人的空气，温柔不抢戏，却让人离不开。"
+      },
+      sweet: {
+        tag: "甜感迷雾系",
+        name: "甜感伪装型",
+        keywords: "关键词：外甜内深、迷惑感、反差、隐藏层次",
+        desc: "你表面可能很好接近，甚至带点轻松和可爱，但真正了解你的人会发现，你远比看上去复杂得多。",
+        social: "你很会制造舒服感，也懂得包装情绪，所以很多人会先被你的表层吸引。",
+        emotion: "敏感、细腻、容易想很多。你不一定会立刻说真话，但你的每一次动心都是真的。",
+        summary: "你不是单纯的甜，你是甜味散开以后，才慢慢显出来的深。"
+      },
+      spicy: {
+        tag: "反差辛烈系",
+        name: "反差辛辣型",
+        keywords: "关键词：直接、爆发力、反差感、鲜明情绪",
+        desc: "你有明显的锋芒，不喜欢把自己修饰得太圆滑。你的情绪、偏好和态度都很鲜明，所以别人很难对你无感。",
+        social: "你要么安静得像没上线，要么一开口就很有穿透力。熟了之后反差尤其强。",
+        emotion: "真、猛、容易一下子投入。你不喜欢拖泥带水，也不擅长假装无所谓。",
+        summary: "你像辛辣感突然炸开的那一秒，不一定人人都懂，但懂的人会很上瘾。"
+      },
+      silver: {
+        tag: "疏离高级系",
+        name: "疏离银灰型",
+        keywords: "关键词：高级感、冷静、分寸、低表达欲",
+        desc: "你身上有一种不需要靠热情证明存在的高级感。你不爱喧哗，也不轻易讨好别人，更多时候是在观察、判断、留白。",
+        social: "你不是那种会主动铺开关系的人，但你的稳定、克制和审美感会让人觉得你很特别。",
+        emotion: "你需要很强的信任才会真正打开。一旦认定，你会比很多人都更认真。",
+        summary: "你像灰调金属表面的冷光，不张扬，但总有人会被这种距离感击中。"
+      }
+    };
+
+    let currentQuestion = 0;
+    let scores = {};
+
+    function initScores() {
+      scores = {
+        mint: 0,
+        night: 0,
+        wood: 0,
+        daylight: 0,
+        sweet: 0,
+        spicy: 0,
+        silver: 0
+      };
+    }
+
+    function startQuiz() {
+      initScores();
+      currentQuestion = 0;
+      document.getElementById("home").classList.add("hidden");
+      document.getElementById("result").classList.add("hidden");
+      document.getElementById("quiz").classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById("quiz").classList.remove("fade-in");
+      void document.getElementById("quiz").offsetWidth;
+      document.getElementById("quiz").classList.add("fade-in");
+
+      document.getElementById("questionCount").innerText = `第 ${currentQuestion + 1} 题 / 共 ${questions.length} 题`;
+      document.getElementById("questionTitle").innerText = q.title;
+      document.getElementById("progressBar").style.width = `${((currentQuestion) / questions.length) * 100}%`;
+
+      const optionsEl = document.getElementById("options");
+      optionsEl.innerHTML = "";
+
+      q.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.innerText = option.text;
+        btn.onclick = () => chooseOption(option.type);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function chooseOption(type) {
+      scores[type] += 1;
+      currentQuestion += 1;
+
+      if (currentQuestion < questions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("quiz").classList.add("hidden");
+      document.getElementById("result").classList.remove("hidden");
+      document.getElementById("result").classList.add("fade-in");
+      document.getElementById("progressBar").style.width = `100%`;
+
+      const finalType = getTopResult();
+      const result = results[finalType];
+
+      document.getElementById("resultTag").innerText = result.tag;
+      document.getElementById("resultName").innerText = result.name;
+      document.getElementById("resultKeywords").innerText = result.keywords;
+      document.getElementById("resultDesc").innerHTML = `<strong>性格画像：</strong>${result.desc}`;
+      document.getElementById("resultSocial").innerHTML = `<strong>社交风格：</strong>${result.social}`;
+      document.getElementById("resultEmotion").innerHTML = `<strong>情感风格：</strong>${result.emotion}`;
+      document.getElementById("resultSummary").innerHTML = `<strong>一句话总结：</strong>${result.summary}`;
+    }
+
+    function getTopResult() {
+      let topType = "mint";
+      let topScore = -1;
+
+      const priority = ["silver", "mint", "wood", "night", "sweet", "spicy", "daylight"];
+
+      priority.forEach(type => {
+        if (scores[type] > topScore) {
+          topScore = scores[type];
+          topType = type;
+        }
+      });
+
+      return topType;
+    }
+
+    function restartQuiz() {
+      document.getElementById("result").classList.add("hidden");
+      document.getElementById("home").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
